@@ -4,6 +4,7 @@ import time
 import os
 from dotenv import load_dotenv
 from random import randint
+import sys
 
 
 load_dotenv()
@@ -31,7 +32,7 @@ def get_values(course,promo,cursus,project):
         values = {
             "entry.23904865" : os.getenv('name'),
             "entry.1480848492" : project,
-            "entry.1770104696" : "✅ Beaucoup de disponibilités en 2025 -- ✉️ "+str(os.getenv('mail')),
+            "entry.1770104696" : "✅ Beaucoup de disponibilités en 2026 -- ✉️ "+str(os.getenv('mail')),
             "entry.1277129807" : promo,
             "entry.1677673843" : course,
             "entry.615985793" : "Oui - Yes",
@@ -49,30 +50,54 @@ def send_forms(url, values):
     try:
         r = requests.post(url, data=values)
         print("\t\t",r,"\n")
+        if r.status_code != 200:
+            print(f"--> Stopping script due to {r.status_code} error.")
+            print("\tStatus code:", r.status_code)
+            print("\tReason:", r.reason)
+            print("\tResponse body:", r.text)
+            print("\tAllowed methods:", r.headers.get("Allow"))
+            sys.exit(1)   # stops the script immediately
+
         time.sleep(randint(25,35))
-    except:
-        print("Error Occured!")
+    except requests.RequestException as e:
+        print("Request error:", e)
+        sys.exit(1)
+        return None
     return r
 
 
-send_de = False
-send_mlops = False
-send_ds = False
-send_da = False
+# -----------------------------
+# Settings 
+# -----------------------------
+send_de = True
+send_mlops = True
+send_ds = True
+send_da = True
 send_devops = True # New! 
 
+promos = ["OCT25","NOV25","DEC25","JAN26","FEB26","MAR26","AVR26"]
 ### TO DO ###
 # 
 # 1) Ajouter un comptage des projets déjà effectués 
 #    Ajouter le nb dans la section commentaire 
 #
+# 2) Ajouter une candidature "EN Only"
+#
 
-
+# -----------------------------
+# Send forms 
+# -----------------------------
 if send_de:
     for course in ['DE']:
-        for promo in ["JUL25","AUG25","SEP25"]: 
-            for cursus in ['Continu - Part-time','Bootcamp - Full-time']: #'Bootcamp - Full-time'
-                for project in ['Satisfaction client', 'Crypto / OPA', 'Job market', 'DST Airlines',"Itinéraire de vacances", "Autre"]:
+        for promo in promos: 
+            for cursus in ['Continu - Part-time','Bootcamp - Full-time']:
+                for project in ['Satisfaction client',
+                                'Crypto / OPA',
+                                'Job market',
+                                'DST Airlines',
+                                "Itinéraire de vacances",
+                                "Autre"
+                                ]:
 
                     final_data = get_values(course,promo,cursus,project)
                     
@@ -82,10 +107,17 @@ if send_de:
 
 if send_ds:
     for course in ['DS']:
-        for promo in ["JUN25","JUL25","AUG25","SEP25"]: 
+        for promo in promos: 
             for cursus in ['Continu - Part-time','Bootcamp - Full-time']:
-                for project in ["Système de recommendation de films", "Prévision météo Australie", 'Classification de produits e-commerce Rakuten',
-                 'Emission de CO2 par les véhicules', 'Supply Chain - Satisfaction des clients', 'Compagnon Immobilier', 'Analyse des tirs de joueurs NBA', "Autre"]:
+                for project in ["Système de recommendation de films",
+                                "Prévision météo Australie",
+                                'Classification de produits e-commerce Rakuten',
+                                'Emission de CO2 par les véhicules',
+                                'Supply Chain - Satisfaction des clients',
+                                'Compagnon Immobilier',
+                                'Analyse des tirs de joueurs NBA',
+                                "Autre"
+                                ]:
 
                     final_data = get_values(course,promo,cursus,project)
                     
@@ -94,10 +126,16 @@ if send_ds:
 
 if send_mlops:
     for course in ['MLOps']:
-        for promo in ["JUN25","JUL25","AUG25","SEP25"]: 
+        for promo in promos: 
             for cursus in ['Continu - Part-time','Bootcamp - Full-time']:
-                for project in ["Système de recommendation de films", "Prévision météo Australie", 'Classification de produits e-commerce Rakuten',
-                   'Recommendation de musiques', 'Paris sportif',"Accidents routiers en France", "Autre"]:
+                for project in ["Système de recommendation de films",
+                                "Prévision météo Australie",
+                                'Classification de produits e-commerce Rakuten',
+                                'Recommendation de musiques',
+                                'Paris sportif',
+                                "Accidents routiers en France", 
+                                "Autre"
+                                ]:
 
                     final_data = get_values(course,promo,cursus,project)
                     
@@ -107,9 +145,18 @@ if send_mlops:
 
 if send_da:
     for course in ['DA']:
-        for promo in ["JUN25","JUL25","AUG25","SEP25"]: 
+        for promo in promos: 
             for cursus in ['Continu - Part-time','Bootcamp - Full-time']: 
-                for project in ["Data job", "Analyse des tirs de joueurs NBA", "Energie", "Recommendation de films", "Prédire le succès d\'une campagne de financement participatif", "Mon Petit Gazon","Trafic cycliste à Paris"]:
+                for project in ["Data job",
+                                "Emission de CO2 par les véhicules",
+                                "Analyse des tirs de joueurs NBA",
+                                "Energie",
+                                "World Happiness",
+                                "Prédire le succès d\'une campagne de financement participatif",
+                                "Mon Petit Gazon",
+                                "Trafic cycliste à Paris",
+                                "Temps de réponse des pompiers de Londres"
+                                ]:
 
                     final_data = get_values(course,promo,cursus,project)
                     
@@ -118,7 +165,7 @@ if send_da:
 
 if send_devops:
     for course in ['DevOps']:
-        for promo in ["JUN25","JUL25","AUG25","SEP25"]: 
+        for promo in promos: 
             for cursus in ['Continu - Part-time','Bootcamp - Full-time']: 
                 for project in ["Autre"]:
 
