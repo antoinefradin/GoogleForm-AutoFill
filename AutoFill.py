@@ -32,7 +32,7 @@ def get_values(course,promo,cursus,project):
         values = {
             "entry.23904865" : os.getenv('name'),
             "entry.1480848492" : project,
-            "entry.1770104696" : "✅ Beaucoup de disponibilités en 2026 -- ✉️ "+str(os.getenv('mail')),
+            "entry.1770104696" : "✅ Beaucoup de disponibilités à partir de Juillet 2026 -- ✉️ "+str(os.getenv('mail')),
             "entry.1277129807" : promo,
             "entry.1677673843" : course,
             "entry.615985793" : "Oui - Yes",
@@ -75,7 +75,17 @@ send_ds = True
 send_da = True
 send_devops = True # New! 
 
-promos = ["OCT25","NOV25","DEC25","JAN26","FEB26","MAR26","AVR26"]
+promos = ["JUN26","JUL26","AUG26","SEP26","OCT26","NOV26","DEC26"]
+### TO DO ###
+# 
+# 1) Ajouter un comptage des projets déjà effectués 
+#    Ajouter le nb dans la section commentaire 
+#
+# 2) Ajouter une candidature "EN Only"
+#
+
+# -----------------------------
+
 ### TO DO ###
 # 
 # 1) Ajouter un comptage des projets déjà effectués 
@@ -155,7 +165,8 @@ if send_da:
                                 "Prédire le succès d\'une campagne de financement participatif",
                                 "Mon Petit Gazon",
                                 "Trafic cycliste à Paris",
-                                "Temps de réponse des pompiers de Londres"
+                                "Temps de réponse des pompiers de Londres",
+                                "Autre"
                                 ]:
 
                     final_data = get_values(course,promo,cursus,project)
