@@ -32,7 +32,7 @@ def get_values(course,promo,cursus,project):
         values = {
             "entry.23904865" : os.getenv('name'),
             "entry.1480848492" : project,
-            "entry.1770104696" : "✅ Beaucoup de disponibilités à partir de Juillet 2026 -- ✉️ "+str(os.getenv('mail')),
+            "entry.1770104696" : "✅ Beaucoup de disponibilités à partir de Déembre 2026 -- ✉️ "+str(os.getenv('mail')),
             "entry.1277129807" : promo,
             "entry.1677673843" : course,
             "entry.615985793" : "Oui - Yes",
@@ -74,17 +74,11 @@ send_mlops = True
 send_ds = True
 send_da = True
 send_devops = True # New! 
+send_pbnc = True # New!
+send_prompt = True # New!
+send_memoire = True # New!
 
-promos = ["JUN26","JUL26","AUG26","SEP26","OCT26","NOV26","DEC26"]
-### TO DO ###
-# 
-# 1) Ajouter un comptage des projets déjà effectués 
-#    Ajouter le nb dans la section commentaire 
-#
-# 2) Ajouter une candidature "EN Only"
-#
-
-# -----------------------------
+promos = ["NOV26","DEC26","JAN27","FEB27","MAR27","APR27","MAY27","JUN27"]
 
 ### TO DO ###
 # 
@@ -100,7 +94,7 @@ promos = ["JUN26","JUL26","AUG26","SEP26","OCT26","NOV26","DEC26"]
 if send_de:
     for course in ['DE']:
         for promo in promos: 
-            for cursus in ['Continu - Part-time','Bootcamp - Full-time']:
+            for cursus in ['Bootcamp & Continu - Full-time & Part-time']:
                 for project in ['Satisfaction client',
                                 'Crypto / OPA',
                                 'Job market',
@@ -118,7 +112,7 @@ if send_de:
 if send_ds:
     for course in ['DS']:
         for promo in promos: 
-            for cursus in ['Continu - Part-time','Bootcamp - Full-time']:
+            for cursus in ['Bootcamp & Continu - Full-time & Part-time']:
                 for project in ["Système de recommendation de films",
                                 "Prévision météo Australie",
                                 'Classification de produits e-commerce Rakuten',
@@ -137,7 +131,7 @@ if send_ds:
 if send_mlops:
     for course in ['MLOps']:
         for promo in promos: 
-            for cursus in ['Continu - Part-time','Bootcamp - Full-time']:
+            for cursus in ['Bootcamp & Continu - Full-time & Part-time']:
                 for project in ["Système de recommendation de films",
                                 "Prévision météo Australie",
                                 'Classification de produits e-commerce Rakuten',
@@ -156,7 +150,7 @@ if send_mlops:
 if send_da:
     for course in ['DA']:
         for promo in promos: 
-            for cursus in ['Continu - Part-time','Bootcamp - Full-time']: 
+            for cursus in ['Bootcamp & Continu - Full-time & Part-time']: 
                 for project in ["Data job",
                                 "Emission de CO2 par les véhicules",
                                 "Analyse des tirs de joueurs NBA",
@@ -177,7 +171,29 @@ if send_da:
 if send_devops:
     for course in ['DevOps']:
         for promo in promos: 
-            for cursus in ['Continu - Part-time','Bootcamp - Full-time']: 
+            for cursus in ['Bootcamp & Continu - Full-time & Part-time']: 
+                for project in ["Autre"]:
+
+                    final_data = get_values(course,promo,cursus,project)
+                    
+                    print(course,promo,cursus,"---",project)
+                    r = send_forms(url, final_data)
+
+if send_pbnc:
+    for course in ['PBNC']:
+        for promo in promos: 
+            for cursus in ['Bootcamp & Continu - Full-time & Part-time']: 
+                for project in ["Autre"]:
+
+                    final_data = get_values(course,promo,cursus,project)
+                    
+                    print(course,promo,cursus,"---",project)
+                    r = send_forms(url, final_data)
+
+if send_prompt:
+    for course in ['Prompt']:
+        for promo in promos: 
+            for cursus in ['Bootcamp & Continu - Full-time & Part-time']: 
                 for project in ["Autre"]:
 
                     final_data = get_values(course,promo,cursus,project)
