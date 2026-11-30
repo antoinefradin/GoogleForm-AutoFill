@@ -32,7 +32,7 @@ def get_values(course,promo,cursus,project):
         values = {
             "entry.23904865" : os.getenv('name'),
             "entry.1480848492" : project,
-            "entry.1770104696" : "✅ Beaucoup de disponibilités à partir de Déembre 2026 -- ✉️ "+str(os.getenv('mail')),
+            "entry.1770104696" : "✅ Beaucoup de disponibilités à partir de Décembre 2026 -- ✉️ "+str(os.getenv('mail')),
             "entry.1277129807" : promo,
             "entry.1677673843" : course,
             "entry.615985793" : "Oui - Yes",
@@ -78,7 +78,7 @@ send_pbnc = True # New!
 send_prompt = True # New!
 send_memoire = True # New!
 
-promos = ["NOV26","DEC26","JAN27","FEB27","MAR27","APR27","MAY27","JUN27"]
+promos = ["NOV26","DEC26","JAN27","FEV27","MAR27","AVR27","MAI27","JUN27"]
 
 ### TO DO ###
 # 
@@ -93,7 +93,7 @@ promos = ["NOV26","DEC26","JAN27","FEB27","MAR27","APR27","MAY27","JUN27"]
 # -----------------------------
 if send_de:
     for course in ['DE']:
-        for promo in promos: 
+        for promo in [p for p in promos if p not in ["NOV26","DEC26","JAN27","FEV27","MAR27","AVR27","MAI27","JUN27"]]:  # déjà envoyées
             for cursus in ['Bootcamp & Continu - Full-time & Part-time']:
                 for project in ['Satisfaction client',
                                 'Crypto / OPA',
@@ -192,6 +192,17 @@ if send_pbnc:
 
 if send_prompt:
     for course in ['Prompt']:
+        for promo in promos: 
+            for cursus in ['Bootcamp & Continu - Full-time & Part-time']: 
+                for project in ["Autre"]:
+
+                    final_data = get_values(course,promo,cursus,project)
+                    
+                    print(course,promo,cursus,"---",project)
+                    r = send_forms(url, final_data)
+
+if send_memoire:
+    for course in ['Mémoire']:
         for promo in promos: 
             for cursus in ['Bootcamp & Continu - Full-time & Part-time']: 
                 for project in ["Autre"]:
